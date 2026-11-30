@@ -95,7 +95,7 @@ S.append(dict(slug="atpl-radio-navigation",name="Radio Navigation",code="062",nq
 S.append(dict(slug="atpl-human-performance",name="Human Performance",code="040",nq=682,np=354,
  title="ATPL Human Performance and Limitations Questions and Notes | Adrenasky",
  h1="ATPL <span>Human Performance</span> questions and notes",h1_plain="ATPL Human Performance and Limitations",
- meta="ATPL Human Performance and Limitations revision: 682 exam-style questions across 13 chapters on hypoxia, stress and sleep, CRM, memory, illusions and vision. Try 8 free questions.",
+ meta="ATPL Human Performance and Limitations revision: 682 exam-style questions across 13 chapters on hypoxia, stress and sleep, CRM, memory, illusions and vision. Try 7 free questions.",
  lead="Cover hypoxia, stress and sleep, CRM, memory and attention, illusions, vision and hearing, with notes that pin down the thresholds and times the exam asks for. Built by a flight instructor at Wilson Airport for KCAA and East African (CASSOA) students.",
  final="Pass Human Performance the first time",
  topics=T([("Respiration, Circulation and Hypoxia",21),("Stress, Fatigue and Sleep",10),("CRM, Communication and Leadership",10),("Information Processing, Memory and Attention",10),("Illusions and Spatial Disorientation",8),("Health, G and Toxicology",8),("Vision",7),("Barotrauma and Decompression Sickness",7),("Hearing and Balance",5),("Human Error",5),("Decision Making",4),("Atmosphere and Gas Laws",4),("Automation",2)]),
