@@ -393,6 +393,43 @@ table.cmp th[scope=row]{color:var(--muted);font-weight:700;width:22%}
 .sublinks a{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:700}
 .sublinks a:hover{border-color:var(--chart)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+/* ---- Library (private reading cards; owner-only tab) ---- */
+.lseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
+.lseg button{min-height:40px;padding:6px 4px;border-radius:9px;background:transparent;color:var(--muted);font-size:14px}
+.lseg button.on{background:var(--chart);color:#fff}
+:root[data-theme="dark"] .lseg button.on{color:#0B1622}
+.lcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.lcard h2{font-family:"Archivo","Arial Narrow",sans-serif;font-size:23px;line-height:1.2;margin:0;font-weight:700;letter-spacing:0}
+.lcard p{margin:0;font-size:17px;line-height:1.55}
+.lmore{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.lmore p{font-size:15.5px}
+.lchips{display:flex;gap:6px;flex-wrap:wrap}
+.lchip{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--muted);border:1px solid var(--line);min-height:0;line-height:1.4}
+button.lchip{cursor:pointer}
+.lbk{color:#fff;border:0}
+.lcheck{background:rgba(183,127,0,.14);border-left:0;border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.45}
+.lsrc{all:unset;cursor:pointer;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.lact{display:flex;gap:8px}.lact>button{flex:1;min-height:48px;padding:10px 12px}.lact>.iconbtn{flex:none;width:48px;border:1px solid var(--line)}
+.lamber{background:var(--lamp);color:#13232F}
+.lrow{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid var(--line)}
+.lrow:last-child{border-bottom:0}
+.lcover{width:42px;height:58px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;font:800 11px "Archivo",sans-serif;color:#fff}
+.lbadge{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bg);color:var(--muted);white-space:nowrap;border:1px solid var(--line)}
+.lbadge.ok{color:var(--ok)}.lbadge.go{color:var(--chart)}
+.lwait{display:flex;gap:12px;align-items:flex-start;border:2px dashed var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.lspin{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--chart);border-radius:50%;animation:lsp 1s linear infinite;flex:none;margin-top:3px}
+@keyframes lsp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.lspin{animation:none}}
+.lsegs{display:flex;gap:3px;margin:4px 0 12px}.lsegs i{flex:1;height:4px;border-radius:2px;background:var(--lampoff)}.lsegs i.on{background:var(--chart)}
+.lgrade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lgrade button{min-height:62px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#13232F}
+.lgrade small{font-weight:600;font-size:11.5px}
+.lpass{overflow-y:auto;max-height:70vh;padding:4px 2px 20px}
+.lpass p{margin:0 0 14px;font-size:16px;line-height:1.65}
+.lpass p.hd{font-family:"Archivo",sans-serif;font-weight:700;font-size:18px;margin-top:20px}
+.lpass mark{background:rgba(245,185,66,.35);color:inherit;border-radius:4px;padding:2px 0}
+.lupload{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;width:100%;padding:16px;border:2px dashed var(--line);border-radius:16px;margin-bottom:14px;background:var(--surface)}
+.lupload .lub{width:46px;height:46px;border-radius:12px;background:var(--chart);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
 </style>
 </head>
 <body>
@@ -658,12 +695,14 @@ const ICONS={home:'<path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></pat
  review:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path>',
  progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path>', user:'<circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path>', down:'<path d="M6 9l6 6 6-6"></path>',
  flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 3"></path>', chev:'<path d="M9 6l6 6-6 6"></path>',
- x:'<path d="M6 6l12 12M18 6L6 18"></path>', calc:'<rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2M16 14v4"></path>', search:'<circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path>', info:'<circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path>', dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path>', flag:'<path d="M5 21V4h11l-2 4 2 4H5"></path>', back:'<path d="M15 6l-6 6 6 6"></path>'};
+ x:'<path d="M6 6l12 12M18 6L6 18"></path>', calc:'<rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2M16 14v4"></path>', search:'<circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path>', info:'<circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path>', dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path>', flag:'<path d="M5 21V4h11l-2 4 2 4H5"></path>', back:'<path d="M15 6l-6 6 6 6"></path>',
+ library:'<path d="M4 4h4v16H4z"></path><path d="M10 4h4v16h-4z"></path><path d="M16 5l4 1-3 14-4-1z"></path>', up:'<path d="M12 16V4M6 10l6-6 6 6M4 20h16"></path>'};
 const icon=(k,s=22,extra="")=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${ICONS[k]}</svg>`;
 const LOGO_MARK='<svg class="lgm" viewBox="0 0 210 210" width="40" height="40" aria-hidden="true"><defs><clipPath id="gclipapp"><circle cx="96" cy="104" r="67"/></clipPath></defs><g clip-path="url(#gclipapp)" opacity="0.55"><ellipse cx="96" cy="104" rx="60.6" ry="70" fill="none" stroke="#A00002" stroke-width="1.7"/><ellipse cx="96" cy="104" rx="35.0" ry="70" fill="none" stroke="#A00002" stroke-width="1.7"/><ellipse cx="96" cy="104" rx="35.0" ry="70" fill="none" stroke="#A00002" stroke-width="1.7"/><ellipse cx="96" cy="104" rx="60.6" ry="70" fill="none" stroke="#A00002" stroke-width="1.7"/><line x1="96" y1="34" x2="96" y2="174" stroke="#A00002" stroke-width="1.7"/><line x1="51.0" y1="157.6" x2="141.0" y2="157.6" stroke="#A00002" stroke-width="1.7"/><line x1="32.6" y1="133.6" x2="159.4" y2="133.6" stroke="#A00002" stroke-width="1.7"/><line x1="26.0" y1="104.0" x2="166.0" y2="104.0" stroke="#A00002" stroke-width="1.7"/><line x1="32.6" y1="74.4" x2="159.4" y2="74.4" stroke="#A00002" stroke-width="1.7"/><line x1="51.0" y1="50.4" x2="141.0" y2="50.4" stroke="#A00002" stroke-width="1.7"/></g><circle cx="96" cy="104" r="70" fill="none" stroke="#A00001" stroke-width="9"/><path d="M 14 136 C 36 198, 112 182, 150 100 C 108 166, 44 178, 14 136 Z" fill="#A00004"/><g transform="translate(134.6 32.6) scale(0.8) rotate(42 50 50)"><g stroke="#A00005" stroke-width="7" stroke-linejoin="round"><path d="M54.2 33 L 64 38 L 96 58 C 97.2 58.8, 97.4 60.4, 96.4 61 L 94 61.4 L 54.3 50.5 Z M45.8 33 L 36 38 L 4 58 C 2.8 58.8, 2.6 60.4, 3.6 61 L 6 61.4 L 45.7 50.5 Z" fill="#A00005"/><path d="M52.6 80 L 68 88.6 C 68.8 89.1, 68.8 90.4, 68 90.6 L 52 89.4 Z M47.4 80 L 32 88.6 C 31.2 89.1, 31.2 90.4, 32 90.6 L 48 89.4 Z" fill="#A00005"/><path d="M66.6 34.5 C 68.4 34.2, 70.2 34.8, 70.3 36.6 L 70.6 46.5 C 70.6 47.8, 66.6 48, 66.3 46.7 L 65.6 36.4 C 65.6 35.4, 65.9 34.7, 66.6 34.5 Z M33.4 34.5 C 31.6 34.2, 29.8 34.8, 29.7 36.6 L 29.4 46.5 C 29.4 47.8, 33.4 48, 33.7 46.7 L 34.4 36.4 C 34.4 35.4, 34.1 34.7, 33.4 34.5 Z" fill="#A00005" stroke="none" stroke-width="1.1"/><path d="M50 2.5 C 53.2 2.5, 54.7 7, 54.9 13 L 55 62 C 55 72, 53.8 82, 51.8 90 L 50.9 96.5 L 49.1 96.5 L 48.2 90 C 46.2 82, 45 72, 45 62 L 45.1 13 C 45.3 7, 46.8 2.5, 50 2.5 Z" fill="#A00005"/></g><path d="M54.2 33 L 64 38 L 96 58 C 97.2 58.8, 97.4 60.4, 96.4 61 L 94 61.4 L 54.3 50.5 Z M45.8 33 L 36 38 L 4 58 C 2.8 58.8, 2.6 60.4, 3.6 61 L 6 61.4 L 45.7 50.5 Z" fill="#A00003"/><path d="M52.6 80 L 68 88.6 C 68.8 89.1, 68.8 90.4, 68 90.6 L 52 89.4 Z M47.4 80 L 32 88.6 C 31.2 89.1, 31.2 90.4, 32 90.6 L 48 89.4 Z" fill="#A00003"/><path d="M66.6 34.5 C 68.4 34.2, 70.2 34.8, 70.3 36.6 L 70.6 46.5 C 70.6 47.8, 66.6 48, 66.3 46.7 L 65.6 36.4 C 65.6 35.4, 65.9 34.7, 66.6 34.5 Z M33.4 34.5 C 31.6 34.2, 29.8 34.8, 29.7 36.6 L 29.4 46.5 C 29.4 47.8, 33.4 48, 33.7 46.7 L 34.4 36.4 C 34.4 35.4, 34.1 34.7, 33.4 34.5 Z" fill="#A00003" stroke="#A00005" stroke-width="1.1"/><path d="M50 2.5 C 53.2 2.5, 54.7 7, 54.9 13 L 55 62 C 55 72, 53.8 82, 51.8 90 L 50.9 96.5 L 49.1 96.5 L 48.2 90 C 46.2 82, 45 72, 45 62 L 45.1 13 C 45.3 7, 46.8 2.5, 50 2.5 Z" fill="#A00003"/></g></svg>';
 function renderTabs(active){
   const nav=$("#tabbar"); if(!nav) return;
   const items=[["home","Home",home],["study","Study",studyHub],["exam","Exams",examHub],["review","Review",reviewHub],["progress","Progress",progress]];
+  if(LIB_ACCESS) items.push(["library","Library",()=>libraryView()]);
   nav.innerHTML=items.map(([k,l])=>`<button class="tab ${k===active?"on":""}" data-tab="${k}" ${k===active?'aria-current="page"':""}>${icon(k)}<span>${l}</span></button>`).join("");
   nav.hidden=false; document.body.classList.add("has-tabs");
   nav.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{ const it=items.find(x=>x[0]===b.dataset.tab); it[2](); window.scrollTo(0,0); });
@@ -1473,6 +1512,7 @@ async function loadData(next){
   NOTES={}; (nt.data||[]).forEach(n=>NOTES[n.topic_id]=n);
   const pr=await sb.from("profiles").select("is_admin").eq("id",USER.id).maybeSingle();
   IS_ADMIN=!!(pr.data&&pr.data.is_admin);
+  await libLoadAccess();
   const err=q.error||p.error||e.error||r.error;
   if(err){ console.error(err); app.innerHTML=`<section class="briefing"><h2>Couldn't load</h2><p>${esc(err.message)}</p><button class="primary" id="retry">Try again</button></section>`; $("#retry").onclick=loadData; return; }
   FOCUS={}; COMPARE={};
@@ -1485,6 +1525,266 @@ async function loadData(next){
   (next||home)();
 }
 
+
+/* ===================== LIBRARY (private reading cards, owner-only) =====================
+   Books are uploaded here and split into chapters in the browser. Cards are written by Claude
+   outside the app (scheduled task or chat) and saved into library_cards. Rows are locked to the
+   owner by row-level security; the tab only shows for profiles.library_access. */
+let LIB_ACCESS=false;
+const LIB={loaded:false,loading:false,books:[],chapters:{},cards:{},state:null,view:"today",sub:null,reader:null,quiz:null,open:new Set(),text:{},poll:null,upload:null};
+const LIB_COLORS=["#14639A","#A0522D","#2E7D4F","#6A3FA0","#B0306F","#0F7A80","#7A6A12"];
+const LIB_SKIP=/^(cover|title ?page|copyright|contents|table of contents|dedication|acknowledg|index|bibliograph|about the (author|publisher)|also by|praise for|prefaces and acknowledg|epigraph|notes$|glossary|.*\bglossary\b)/i;
+const LIB_DAY=864e5;
+const libChT=t=>String(t||"").replace(/^(chapter\s+)?\d+[.:]\s*/i,"");
+async function libLoadAccess(){ try{ const r=await sb.from("profiles").select("library_access").eq("id",USER.id).maybeSingle(); LIB_ACCESS=!!(r.data&&r.data.library_access); }catch(e){ LIB_ACCESS=false; } }
+async function libAll(q){ const out=[]; for(let from=0;;from+=1000){ const {data,error}=await q().range(from,from+999); if(error) throw error; out.push(...data); if(data.length<1000) break; } return out; }
+async function libLoad(){
+  LIB.loading=true;
+  try{
+    const [books,chs,cards,st]=await Promise.all([
+      libAll(()=>sb.from("library_books").select("id,title,author,color,file_type,status,created_at").order("created_at")),
+      libAll(()=>sb.from("library_chapters").select("book_id,ch,title,words,status,cards").order("book_id").order("ch")),
+      libAll(()=>sb.from("library_cards").select("id,book_id,ch,ord,section,title,body,tags,q,a,anchor,check_note,more,related,saved,srs,read_at").order("book_id").order("ch").order("ord")),
+      sb.from("library_state").select("today,streak,settings").maybeSingle()]);
+    LIB.books=books; LIB.chapters={}; chs.forEach(c=>(LIB.chapters[c.book_id]=LIB.chapters[c.book_id]||[]).push(c));
+    LIB.cards={}; cards.forEach(c=>LIB.cards[c.id]=c);
+    LIB.state=st.data||{today:{},streak:{},settings:{dailyNew:10}}; LIB.loaded=true;
+  } finally { LIB.loading=false; }
+}
+const libBook=id=>LIB.books.find(b=>b.id===id);
+const libCardsOf=(b,ch)=>Object.values(LIB.cards).filter(c=>c.book_id===b&&(ch==null||c.ch===ch)).sort((x,y)=>x.ch-y.ch||x.ord-y.ord||(x.id<y.id?-1:1));
+const libAllCards=()=>LIB.books.flatMap(b=>libCardsOf(b.id));
+const libPending=b=>(LIB.chapters[b]||[]).filter(c=>c.status==="pending"||c.status==="processing");
+const libDue=()=>libAllCards().filter(c=>c.saved&&(!c.srs||!c.srs.due||c.srs.due<=Date.now())).sort((a,b)=>((a.srs||{}).due||0)-((b.srs||{}).due||0));
+async function libSaveState(patch){ Object.assign(LIB.state,patch); const {error}=await sb.from("library_state").upsert({owner_id:USER.id,...LIB.state}); dbErr(error); }
+async function libUpdateCard(id,patch){ Object.assign(LIB.cards[id],patch); const {error}=await sb.from("library_cards").update(patch).eq("id",id); dbErr(error); }
+
+/* ---- entry point ---- */
+async function libraryView(view){
+  if(view) { LIB.view=view; LIB.sub=null; LIB.reader=null; if(view==="quiz") LIB.quiz=null; }
+  stopTimer();
+  if(!LIB.loaded){ screen("library",`<h1 class="disp big">Library</h1><div class="lwait"><div class="lspin"></div><div class="small">Loading your library…</div></div>`);
+    try{ await libLoad(); }catch(e){ console.error(e); screen("library",`<h1 class="disp big">Library</h1><section class="card"><p>Couldn't load your library. ${esc(e.message||"")}</p><button class="primary" id="lretry">Try again</button></section>`); $("#lretry").onclick=()=>libraryView(); return; } }
+  libTopUpToday();
+  if(LIB.sub&&LIB.sub.type==="book") return libBookView(LIB.sub.b);
+  if(LIB.sub&&LIB.sub.type==="reader") return libReaderView();
+  ({today:libToday,books:libBooks,quiz:libQuiz,tags:libTags}[LIB.view]||libToday)();
+  libStartPoll();
+}
+function libStartPoll(){ clearInterval(LIB.poll); if(!LIB.books.some(b=>libPending(b.id).length)) return;
+  LIB.poll=setInterval(async()=>{ if(!$("#lib-root")){ clearInterval(LIB.poll); return; } if(LIB.reader||LIB.quiz&&LIB.view==="quiz") return; try{ await libLoad(); libraryView(); }catch(e){} },120000); }
+function libShell(html){ screen("library",`<div id="lib-root"><h1 class="disp big">Library</h1>
+  <div class="lseg" role="tablist" aria-label="Library sections">${[["today","Today"],["books","Books"],["quiz","Quiz"+(libDue().length?" ("+libDue().length+")":"")],["tags","Tags"]].map(([k,l])=>`<button role="tab" aria-selected="${LIB.view===k}" class="${LIB.view===k?"on":""}" data-lv="${k}">${l}</button>`).join("")}</div>${html}</div>`);
+  app.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{ libraryView(b.dataset.lv); window.scrollTo(0,0); }); }
+
+/* ---- card ---- */
+function libCardHTML(c,opts={}){ const bk=libBook(c.book_id)||{}; const open=LIB.open.has(c.id); const chs=LIB.chapters[c.book_id]||[]; const chT=(chs.find(x=>x.ch===c.ch)||{}).title||"";
+  const last=(bk.author||bk.title||"Book").split(/[ ,]+/).filter(Boolean).pop();
+  return `<article class="lcard">
+    <div class="lchips"><span class="lchip lbk" style="background:${esc(bk.color||"#14639A")}">${esc(last)}</span><span class="lchip">Ch. ${c.ch+1}</span>${(c.tags||[]).map(t=>`<button class="lchip" data-ltag="${esc(t)}">#${esc(t)}</button>`).join("")}</div>
+    <h2>${esc(c.title)}</h2><p>${esc(c.body)}</p>
+    ${c.check_note?`<div class="lcheck"><b>Check:</b> ${esc(c.check_note)}</div>`:""}
+    ${open?`<div class="lmore"><span class="eyebrow">Going deeper</span>${(c.more||[]).length?(c.more||[]).map(p=>`<p>${esc(p)}</p>`).join(""):`<p class="small">The deeper explanation for this card hasn't been written yet. It's added with the next batch from Claude.</p>`}
+      ${c.related?`<div class="lchips" style="align-items:center"><span class="small">Related:</span><button class="lchip" data-lrel="${esc(c.id)}">${esc(c.related)}</button></div>`:""}</div>`:""}
+    <button class="lsrc" data-lpass="${esc(c.id)}">${esc(bk.title||"")} · ${esc(chT)}${c.section?" · "+esc(c.section):""}: read the passage</button>
+    <div class="lact"><button class="iconbtn star ${c.saved?"on":""}" data-lsave="${esc(c.id)}" aria-pressed="${!!c.saved}" aria-label="${c.saved?"Remove from quiz pile":"Save to quiz pile"}">${icon("review",20)}</button>
+      <button class="lamber" data-lexp="${esc(c.id)}">${open?"Show less":"Expand"}</button>
+      ${opts.got?`<button class="primary" id="lgot">Got it</button>`:`<button class="ghost" data-lpass="${esc(c.id)}">Passage</button>`}</div></article>`; }
+function libWireCards(rerender){
+  app.querySelectorAll("[data-lsave]").forEach(b=>b.onclick=()=>libToggleSave(b.dataset.lsave).then(rerender));
+  app.querySelectorAll("[data-lexp]").forEach(b=>b.onclick=()=>{ const id=b.dataset.lexp; LIB.open.has(id)?LIB.open.delete(id):LIB.open.add(id); rerender(); });
+  app.querySelectorAll("[data-lpass]").forEach(b=>b.onclick=()=>libPassage(b.dataset.lpass));
+  app.querySelectorAll("[data-ltag]").forEach(b=>b.onclick=()=>libOpenTag(b.dataset.ltag));
+  app.querySelectorAll("[data-lrel]").forEach(b=>b.onclick=()=>{ const c=LIB.cards[b.dataset.lrel]; const t=libCardsOf(c.book_id,c.ch).find(x=>x.title===c.related); if(t) libOpenChapter(c.book_id,c.ch,t.id); });
+}
+async function libToggleSave(id){ const c=LIB.cards[id]; const saved=!c.saved; const patch={saved}; if(saved&&!c.srs) patch.srs={due:Date.now(),ivl:0,ease:2.5,reps:0}; await libUpdateCard(id,patch); toast(saved?"Saved to your quiz pile":"Removed from your quiz pile"); }
+async function libMarkRead(id){ const c=LIB.cards[id]; if(!c||c.read_at) return; await libUpdateCard(id,{read_at:new Date().toISOString()});
+  const t=localDay(), s=LIB.state.streak||{}; if(s.last===t) return; const y=localDay(new Date(Date.now()-LIB_DAY)); libSaveState({streak:{last:t,count:s.last===y?(s.count||0)+1:1}}); }
+async function libPassage(id){ const c=LIB.cards[id]; const bk=libBook(c.book_id)||{}; const chT=((LIB.chapters[c.book_id]||[]).find(x=>x.ch===c.ch)||{}).title||"";
+  const w=document.createElement("div"); w.className="modal sheetwrap";
+  w.innerHTML=`<section class="sheet" role="dialog" aria-modal="true" aria-label="Original passage" style="max-height:92vh"><div class="grab"></div>
+    <div style="display:flex;align-items:center;gap:8px"><div style="flex:1"><span class="small">${esc(bk.title||"")}</span><h2 class="disp" style="margin:2px 0 6px">${esc(chT)}</h2></div><button class="iconbtn" id="lpx" aria-label="Close">${icon("x",20)}</button></div>
+    <div class="lpass" id="lpb"><div class="lwait" style="border:0"><div class="lspin"></div><span class="small">Loading the chapter…</span></div></div></section>`;
+  document.body.appendChild(w); const close=()=>w.remove(); w.onclick=e=>{ if(e.target===w) close(); }; w.querySelector("#lpx").onclick=close;
+  const key=c.book_id+"/"+c.ch;
+  try{ if(!LIB.text[key]){ const {data,error}=await sb.from("library_chapters").select("body").eq("book_id",c.book_id).eq("ch",c.ch).maybeSingle(); if(error) throw error; LIB.text[key]=(data&&data.body)||""; }
+    const paras=LIB.text[key].split("\n\n"); const hit=libAnchor(paras,c.anchor);
+    const box=w.querySelector("#lpb"); box.innerHTML=(hit<0?`<p class="small">Couldn't pinpoint the exact spot, so here's the whole chapter.</p>`:"")+paras.map((p,i)=>{ const hd=p.startsWith("## "); const t=esc(hd?p.slice(3):p); return `<p class="${hd?"hd":""}" ${i===hit?'id="lhit"':""}>${i===hit?`<mark>${t}</mark>`:t}</p>`; }).join("");
+    const h=box.querySelector("#lhit"); if(h) requestAnimationFrame(()=>h.scrollIntoView({block:"center"}));
+  }catch(e){ w.querySelector("#lpb").innerHTML=`<p>Couldn't load this chapter's text.</p>`; } }
+function libNorm(s){ return String(s||"").toLowerCase().replace(/[‘’“”'"`]/g,"").replace(/[^a-z0-9]+/g," ").trim(); }
+function libAnchor(paras,anchor){ if(!anchor) return -1; const words=libNorm(anchor).split(" "); const np=paras.map(libNorm);
+  for(const n of [words.length,Math.min(6,words.length),Math.min(4,words.length)]){ const needle=words.slice(0,n).join(" "); if(!needle) continue; const i=np.findIndex(p=>p.includes(needle)); if(i>=0) return i; } return -1; }
+
+/* ---- Today ---- */
+const libDaily=()=>((LIB.state.settings||{}).dailyNew)||10;
+function libPick(n,exclude){ const per=LIB.books.map(b=>libCardsOf(b.id).filter(c=>!c.read_at&&!exclude.has(c.id))); const out=[];
+  while(out.length<n&&per.some(l=>l.length)) for(const l of per){ if(l.length&&out.length<n) out.push(l.shift().id); } return out; }
+function libTopUpToday(){ const t=localDay(), cur=LIB.state.today||{};
+  if(cur.date!==t){ const refs=libPick(libDaily(),new Set()); if(refs.length) libSaveState({today:{date:t,refs,target:libDaily()}}); return; }
+  const have=(cur.refs||[]).filter(id=>LIB.cards[id]); const target=cur.target||libDaily(); if(have.length>=target) return;
+  const add=libPick(target-have.length,new Set(cur.refs||[])); if(add.length) libSaveState({today:{...cur,refs:[...(cur.refs||[]),...add]}}); }
+function libToday(){
+  if(!LIB.books.length) return libShell(`<section class="card"><h2 class="disp">Your shelf is empty</h2><p class="small" style="margin:6px 0 12px">Upload an EPUB or PDF in Books. Claude turns it into short idea cards, chapter by chapter.</p><button class="primary full" id="lgo">Go to Books</button></section>`), $("#lgo").onclick=()=>libraryView("books");
+  const cur=LIB.state.today||{}; const refs=(cur.date===localDay()?cur.refs||[]:[]).map(id=>LIB.cards[id]).filter(Boolean);
+  const read=refs.filter(c=>c.read_at).length, next=refs.filter(c=>!c.read_at), due=libDue().length, s=LIB.state.streak||{};
+  const streakN=(s.last===localDay()||s.last===localDay(new Date(Date.now()-LIB_DAY)))?s.count||0:0;
+  const waiting=LIB.books.filter(b=>libPending(b.id).length);
+  libShell(`<div class="stat3"><div class="card"><span class="statn">${icon("flame",20)}${streakN}</span><span class="small">day streak</span></div><div class="card"><span class="statn">${read}/${refs.length}</span><span class="small">read today</span></div><div class="card"><span class="statn">${due}</span><span class="small">to quiz</span></div></div>
+    ${refs.length?`<div class="bar" style="margin:0 0 14px"><span style="width:${refs.length?Math.round(100*read/refs.length):0}%"></span></div>`:""}
+    ${next.length?libCardHTML(next[0],{got:true})+(next[1]?`<span class="eyebrow" style="margin:4px 0 8px">Up next</span><section class="card"><span class="small">${esc((libBook(next[1].book_id)||{}).title||"")}</span><h3 style="margin:4px 0 0;font-size:18px">${esc(next[1].title)}</h3></section>`:"")
+      :refs.length?`<section class="card"><h2 class="disp">Done for today</h2><p class="small" style="margin:6px 0 12px">You've read today's cards. Read on in any chapter, or take a few more.</p><div class="row"><button class="ghost" id="lmore5">5 more cards</button><button class="primary" id="lbooks">Open Books</button></div></section>`
+      :`<section class="card"><p class="small" style="margin:0">Today's cards appear as soon as Claude has written the first ones.</p></section>`}
+    ${waiting.map(libWaitHTML).join("")}`);
+  const g=$("#lgot"); if(g) g.onclick=async()=>{ LIB.open.delete(next[0].id); await libMarkRead(next[0].id); libToday(); window.scrollTo({top:0,behavior:"smooth"}); };
+  const m=$("#lmore5"); if(m) m.onclick=()=>{ const add=libPick(5,new Set(cur.refs||[])); if(!add.length) return toast("No more new cards yet."); libSaveState({today:{...cur,target:(cur.target||libDaily())+add.length,refs:[...(cur.refs||[]),...add]}}); libToday(); };
+  const ob=$("#lbooks"); if(ob) ob.onclick=()=>libraryView("books");
+  libWireCards(libToday); }
+function libWaitHTML(b){ const all=LIB.chapters[b.id]||[]; const done=all.filter(c=>c.status==="done"||c.status==="skipped").length;
+  return `<div class="lwait"><div class="lspin"></div><div><b>Claude is writing cards for ${esc(b.title)}</b><p class="small" style="margin:4px 0 0">${done} of ${all.length} chapters done. New chapters are picked up at the next scheduled check, roughly every 2 hours. To have it done now, say "process my Library" to Claude.</p></div></div>`; }
+
+/* ---- Books ---- */
+function libBooks(){
+  const cards=libAllCards(); const tags=new Set(cards.flatMap(c=>c.tags||[]));
+  libShell(`<input type="file" id="lfile" accept=".epub,.pdf,application/epub+zip,application/pdf" hidden>
+    ${LIB.upload?`<div class="lwait"><div class="lspin"></div><div><b>Adding ${esc(LIB.upload.name)}</b><p class="small" style="margin:4px 0 0">${esc(LIB.upload.msg)}</p></div></div>`
+      :`<button class="lupload" id="lup"><span class="lub">${icon("up",22)}</span><span><b style="display:block">Upload a book</b><span class="small">EPUB or PDF · only you can see it</span></span></button>`}
+    ${LIB.books.filter(b=>libPending(b.id).length).map(libWaitHTML).join("")}
+    ${LIB.books.length?`<section class="card"><h2 class="disp">Your books</h2>${LIB.books.map(b=>{ const cs=libCardsOf(b.id), r=cs.filter(c=>c.read_at).length, chs=LIB.chapters[b.id]||[], done=chs.filter(c=>c.status==="done"||c.status==="skipped").length;
+      return `<button class="lrow" data-lbook="${esc(b.id)}"><span class="lcover" style="background:${esc(b.color)}">${esc((b.title||"?").replace(/^the\s+/i,"").slice(0,3).toUpperCase())}</span>
+        <span style="flex:1;display:flex;flex-direction:column;gap:3px"><b>${esc(b.title)}</b><span class="small">${b.author?esc(b.author)+" · ":""}${chs.length} chapters · ${cs.length} cards${done<chs.length?` · ${done}/${chs.length} written`:""}</span>
+        <span class="bar" style="margin:4px 0 0"><span style="width:${cs.length?Math.round(100*r/cs.length):0}%;background:${esc(b.color)}"></span></span></span>${icon("chev",18)}</button>`; }).join("")}</section>
+      <div class="stat3"><div class="card"><span class="statn">${cards.length}</span><span class="small">cards</span></div><div class="card"><span class="statn">${tags.size}</span><span class="small">tags</span></div><div class="card"><span class="statn">${libDue().length}</span><span class="small">to quiz</span></div></div>
+      <section class="card"><label class="small" style="display:flex;align-items:center;justify-content:space-between;gap:10px">New cards each day<select id="ldaily">${[5,10,15,20,30].map(n=>`<option value="${n}" ${n===libDaily()?"selected":""}>${n}</option>`).join("")}</select></label></section>`:""}`);
+  const up=$("#lup"); if(up) up.onclick=()=>$("#lfile").click();
+  $("#lfile").onchange=e=>{ const f=e.target.files[0]; e.target.value=""; if(f) libUpload(f); };
+  app.querySelectorAll("[data-lbook]").forEach(b=>b.onclick=()=>{ LIB.sub={type:"book",b:b.dataset.lbook}; libBookView(b.dataset.lbook); window.scrollTo(0,0); });
+  const d=$("#ldaily"); if(d) d.onchange=()=>libSaveState({settings:{...(LIB.state.settings||{}),dailyNew:+d.value}}); }
+function libBookView(id){ const b=libBook(id); if(!b){ LIB.sub=null; return libBooks(); }
+  const cs=libCardsOf(id), chs=LIB.chapters[id]||[]; const tags={}; cs.forEach(c=>(c.tags||[]).forEach(t=>tags[t]=(tags[t]||0)+1));
+  const firstUnread=chs.find(c=>cs.some(x=>x.ch===c.ch&&!x.read_at));
+  screen("library",`<div id="lib-root"><button class="link back" id="lbb">${icon("back",18)} Books</button>
+    <span class="small">${b.author?esc(b.author)+" · ":""}${cs.length} cards · ${cs.filter(c=>c.read_at).length} read</span><h1 class="disp big">${esc(b.title)}</h1>
+    ${Object.keys(tags).length?`<div class="lchips" style="margin-bottom:12px">${Object.entries(tags).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([t])=>`<button class="lchip" data-ltag="${esc(t)}">#${esc(t)}</button>`).join("")}</div>`:""}
+    ${libPending(id).length?libWaitHTML(b):""}
+    ${firstUnread?`<button class="primary full" id="lcont" style="margin-bottom:14px">Continue reading · Ch. ${firstUnread.ch+1}</button>`:""}
+    <section class="card"><h2 class="disp">Chapters</h2>${chs.map(c=>{ const n=cs.filter(x=>x.ch===c.ch), r=n.filter(x=>x.read_at).length;
+      const badge=c.status==="done"?(n.length?`<span class="lbadge ${r===n.length?"ok":""}">${r} / ${n.length}</span>`:`<span class="lbadge">no cards</span>`):c.status==="skipped"?`<span class="lbadge">skipped</span>`:c.status==="processing"?`<span class="lbadge go">writing…</span>`:`<span class="lbadge">waiting</span>`;
+      return `<button class="lrow" data-lch="${c.ch}"><span style="flex:1"><span class="small">Chapter ${c.ch+1}</span><b style="display:block">${esc(libChT(c.title))}</b></span>${badge}</button>`; }).join("")}</section>
+    <button class="link" id="ldel" style="color:var(--bad)">Delete this book</button></div>`);
+  $("#lbb").onclick=()=>{ LIB.sub=null; libraryView("books"); };
+  const cn=$("#lcont"); if(cn) cn.onclick=()=>libOpenChapter(id,firstUnread.ch);
+  app.querySelectorAll("[data-lch]").forEach(x=>x.onclick=()=>libOpenChapter(id,+x.dataset.lch));
+  app.querySelectorAll("[data-ltag]").forEach(x=>x.onclick=()=>libOpenTag(x.dataset.ltag));
+  $("#ldel").onclick=()=>ask(`Delete "${b.title}" with its cards and saved quiz cards? This can't be undone.`,"Delete","Cancel",async()=>{
+    const {error}=await sb.from("library_books").delete().eq("id",id); if(error) return dbErr(error);
+    LIB.books=LIB.books.filter(x=>x.id!==id); delete LIB.chapters[id]; Object.keys(LIB.cards).forEach(k=>{ if(LIB.cards[k].book_id===id) delete LIB.cards[k]; }); LIB.sub=null; toast("Book deleted"); libraryView("books"); }); }
+
+/* ---- Reader (a chapter, or a tag across books) ---- */
+function libBackTo(){ return LIB.sub&&LIB.sub.type==="reader"&&LIB.reader?LIB.reader.back:LIB.sub; }
+function libOpenChapter(b,ch,startId){ const list=libCardsOf(b,ch); const i=startId?Math.max(0,list.findIndex(c=>c.id===startId)):Math.max(0,list.findIndex(c=>!c.read_at));
+  LIB.reader={mode:"chapter",b,ch,i,back:libBackTo()}; LIB.sub={type:"reader"}; libReaderView(); window.scrollTo(0,0); }
+function libOpenTag(tag){ LIB.reader={mode:"tag",tag,i:0,back:libBackTo()}; LIB.sub={type:"reader"}; libReaderView(); window.scrollTo(0,0); }
+function libReaderView(){ const r=LIB.reader; const list=r.mode==="chapter"?libCardsOf(r.b,r.ch):libAllCards().filter(c=>(c.tags||[]).includes(r.tag));
+  if(r.i>=list.length) r.i=Math.max(0,list.length-1); const c=list[r.i]; const b=r.mode==="chapter"?libBook(r.b):null; const chs=b?LIB.chapters[r.b]||[]:[]; const chRow=chs.find(x=>x.ch===r.ch)||{};
+  const last=r.mode==="chapter"&&r.ch<Math.max(...chs.map(x=>x.ch),0);
+  screen("library",`<div id="lib-root"><button class="link back" id="lrb">${icon("back",18)} ${r.back&&r.back.type==="book"?"Chapters":"Library"}</button>
+    <span class="small">${r.mode==="chapter"?esc(b?b.title:"")+" · Chapter "+(r.ch+1):list.length+" cards across your books"}${list.length?" · "+(r.i+1)+" of "+list.length:""}</span>
+    <h1 class="disp big">${r.mode==="chapter"?esc(libChT(chRow.title)):"#"+esc(r.tag)}</h1>
+    ${list.length?`<div class="lsegs">${list.slice(0,60).map((x,k)=>`<i class="${x.read_at||k<=r.i?"on":""}"></i>`).join("")}</div>`+libCardHTML(c)+
+      `<div class="lact" style="margin-bottom:14px"><button class="iconbtn" id="lprev" aria-label="Previous card" ${r.i===0?"disabled":""}>${icon("back",22)}</button>
+       ${r.i<list.length-1?`<button class="primary" id="lnext">Next card</button>`:`<button class="primary" id="lfin">${last?"Next chapter":"Finish"}</button>`}</div>`
+     :`<section class="card">${chRow.status==="done"?`<p class="small" style="margin:0">This chapter had nothing worth a card (it may be a list or reference section).</p>`:`<div style="display:flex;gap:12px"><div class="lspin"></div><div><b>Cards for this chapter are on the way</b><p class="small" style="margin:4px 0 0">Claude writes them at the next scheduled check. Say "process my Library" to Claude to have them done now.</p></div></div>`}</section>`}
+    ${b?`<section class="card"><label class="small" style="display:flex;flex-direction:column;gap:6px">Jump to another chapter<select id="ljump">${chs.map(x=>`<option value="${x.ch}" ${x.ch===r.ch?"selected":""}>${x.ch+1}. ${esc(x.title)}</option>`).join("")}</select></label></section>`:""}</div>`);
+  const back=()=>{ LIB.sub=r.back||null; LIB.reader=null; libraryView(); window.scrollTo(0,0); };
+  $("#lrb").onclick=back;
+  const step=async d=>{ if(c){ LIB.open.delete(c.id); libMarkRead(c.id); } r.i=Math.min(list.length-1,Math.max(0,r.i+d)); libReaderView(); window.scrollTo(0,0); };
+  const p=$("#lprev"); if(p) p.onclick=()=>step(-1); const n=$("#lnext"); if(n) n.onclick=()=>step(1);
+  const f=$("#lfin"); if(f) f.onclick=()=>{ libMarkRead(c.id); if(last){ const nx=chs.find(x=>x.ch>r.ch); libOpenChapter(r.b,nx.ch); } else back(); };
+  const j=$("#ljump"); if(j) j.onchange=()=>libOpenChapter(r.b,+j.value);
+  libWireCards(libReaderView); }
+
+/* ---- Quiz (saved cards, spaced repetition) ---- */
+function libSm2(s,g){ let ivl=(s&&s.ivl)||0, ease=(s&&s.ease)||2.5, reps=(s&&s.reps)||0, due;
+  if(g==="again"){ reps=0; ivl=0; ease=Math.max(1.3,ease-.2); due=Date.now()+10*60000; }
+  else { if(g==="hard"){ ivl=Math.max(1,Math.round((ivl||1)*1.2)); ease=Math.max(1.3,ease-.15); } else if(g==="good"){ ivl=reps===0?1:reps===1?4:Math.round(ivl*ease); } else { ivl=reps===0?3:Math.round(Math.max(ivl,1)*ease*1.3); ease+=.15; } reps++; due=Date.now()+ivl*LIB_DAY; }
+  return {ivl,ease:Math.round(ease*100)/100,reps,due}; }
+const libIvl=s=>s.ivl===0?"10 min":s.ivl===1?"1 day":s.ivl<30?s.ivl+" days":Math.round(s.ivl/30)+" mo";
+function libQuiz(){ if(!LIB.quiz) LIB.quiz={queue:libDue().map(c=>c.id),i:0,shown:false,extra:false}; const q=LIB.quiz; const saved=libAllCards().filter(c=>c.saved); const c=LIB.cards[q.queue[q.i]];
+  if(!saved.length) return libShell(`<section class="card"><h2 class="disp">Nothing saved yet</h2><p class="small" style="margin:6px 0 0">Tap the star on any card to add it to your quiz pile. Saved cards come back here, spaced out so they stick.</p></section>`);
+  if(!c){ const soon=saved.filter(x=>x.srs&&x.srs.due>Date.now()).sort((a,b)=>a.srs.due-b.srs.due)[0];
+    libShell(`<section class="card"><h2 class="disp">${q.queue.length?"Session done":"All caught up"}</h2><p class="small" style="margin:6px 0 12px">${soon?"Next card is due "+new Date(soon.srs.due).toLocaleString("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit"})+". ":""}${saved.length} cards in your pile.</p><button class="ghost full" id="lprac">Practise anyway</button></section>`);
+    $("#lprac").onclick=()=>{ LIB.quiz={queue:shuffle(saved.map(x=>x.id)).slice(0,20),i:0,shown:false,extra:true}; libQuiz(); }; return; }
+  const bk=libBook(c.book_id)||{};
+  libShell(`<span class="small">${q.i+1} of ${q.queue.length}${q.extra?" · practice, no rescheduling":""}</span>
+    <article class="lcard" style="margin-top:8px"><div class="lchips"><span class="lchip lbk" style="background:${esc(bk.color||"#14639A")}">${esc((bk.author||bk.title||"").split(/[ ,]+/).filter(Boolean).pop()||"")}</span>${(c.tags||[]).map(t=>`<span class="lchip">#${esc(t)}</span>`).join("")}</div>
+      <span class="eyebrow">Question</span><h2>${esc(c.q||c.title)}</h2>
+      ${q.shown?`<div class="lmore"><span class="eyebrow">Answer</span><p>${esc(c.a||c.body)}</p><span class="small">Card: ${esc(c.title)}</span><button class="lsrc" data-lpass="${esc(c.id)}">Read the passage</button></div>`:""}</article>
+    ${q.shown?`<p class="small" style="text-align:center;margin:0 0 8px">How well did you know it?</p><div class="lgrade">${[["again","Again","#FBE1DC"],["hard","Hard","#FDEBD8"],["good","Good","#DCE7F7"],["easy","Easy","#DDF0E6"]].map(([k,l,bg])=>`<button data-lg="${k}" style="background:${bg}">${l}<small>${libIvl(libSm2(c.srs,k))}</small></button>`).join("")}</div>`
+      :`<button class="lamber full" id="lshow" style="width:100%;min-height:56px">Show answer</button>`}`);
+  const sh=$("#lshow"); if(sh) sh.onclick=()=>{ q.shown=true; libQuiz(); };
+  app.querySelectorAll("[data-lpass]").forEach(b=>b.onclick=()=>libPassage(b.dataset.lpass));
+  app.querySelectorAll("[data-lg]").forEach(b=>b.onclick=async()=>{ const g=b.dataset.lg; if(!q.extra){ await libUpdateCard(c.id,{srs:libSm2(c.srs,g)}); if(g==="again") q.queue.push(c.id); } q.i++; q.shown=false; libQuiz(); window.scrollTo(0,0); }); }
+
+/* ---- Tags ---- */
+function libTags(){ const counts={}; libAllCards().forEach(c=>(c.tags||[]).forEach(t=>counts[t]=(counts[t]||0)+1)); const list=Object.entries(counts).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
+  libShell(`<section class="card"><h2 class="disp">Browse by topic</h2><p class="small" style="margin:4px 0 10px">Ideas grouped across all your books.</p>
+    ${list.length?`<div class="lchips" style="gap:8px">${list.map(([t,n])=>`<button class="lchip" style="font-size:14px;padding:8px 12px" data-ltag="${esc(t)}">#${esc(t)} <span style="font-weight:600;opacity:.7">${n}</span></button>`).join("")}</div>`:`<p class="small">Tags appear once cards are written.</p>`}</section>`);
+  app.querySelectorAll("[data-ltag]").forEach(b=>b.onclick=()=>libOpenTag(b.dataset.ltag)); }
+
+/* ---- Upload: split EPUB/PDF into chapters in the browser, save text, wait for Claude ---- */
+function libScript(src){ return new Promise((res,rej)=>{ if(document.querySelector(`script[src="${src}"]`)) return res(); const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=()=>rej(new Error("Couldn't load a reader component. Check your connection.")); document.head.appendChild(s); }); }
+function libXml(t){ return new DOMParser().parseFromString(t,"application/xml"); }
+function libPath(base,href){ const out=[]; for(const p of (base+href).split("/")){ if(p==="..") out.pop(); else if(p!=="."&&p!=="") out.push(p); } try{ return decodeURIComponent(out.join("/")); }catch(e){ return out.join("/"); } }
+const LIB_BLOCKS="h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,td,dt,dd";
+function libHtmlText(src){ let d=new DOMParser().parseFromString(src,"application/xhtml+xml"); if(d.getElementsByTagName("parsererror").length) d=new DOMParser().parseFromString(src,"text/html");
+  const body=d.body||d.getElementsByTagName("body")[0]||d.documentElement; [...body.querySelectorAll("script,style")].forEach(n=>n.remove()); const out=[];
+  for(const el of body.querySelectorAll(LIB_BLOCKS)){ if(el.querySelector(LIB_BLOCKS)) continue; const t=el.textContent.replace(/\s+/g," ").trim(); if(t) out.push(/^h[1-6]$/i.test(el.localName)?"## "+t:t); }
+  if(!out.length){ const t=body.textContent.replace(/\s+/g," ").trim(); if(t) out.push(t); } return out.join("\n\n"); }
+const libFlat=top=>top.flatMap(e=>e.children&&e.children.length&&/^(part|section)\b/i.test(e.title)?e.children:[e]);
+async function libParseEpub(file,progress){ await libScript("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"); progress("Opening the book…");
+  const zip=await JSZip.loadAsync(file); const read=p=>{ const f=zip.file(p); return f?f.async("text"):Promise.resolve(""); };
+  const opfPath=(libXml(await read("META-INF/container.xml")).getElementsByTagName("rootfile")[0]||{getAttribute:()=>null}).getAttribute("full-path"); if(!opfPath) throw new Error("This EPUB has no package file.");
+  const base=opfPath.includes("/")?opfPath.slice(0,opfPath.lastIndexOf("/")+1):""; const opf=libXml(await read(opfPath)); const meta=n=>((opf.getElementsByTagNameNS("*",n)[0]||{}).textContent||"").trim();
+  const man={}; for(const it of opf.getElementsByTagNameNS("*","item")) man[it.getAttribute("id")]={href:libPath(base,it.getAttribute("href")||""),type:it.getAttribute("media-type")||"",props:it.getAttribute("properties")||""};
+  const spineEl=opf.getElementsByTagNameNS("*","spine")[0]; const spine=[...opf.getElementsByTagNameNS("*","itemref")].map(r=>(man[r.getAttribute("idref")]||{}).href).filter(Boolean);
+  let toc=[]; const navItem=Object.values(man).find(m=>m.props.split(/\s+/).includes("nav"));
+  if(navItem){ const nd=new DOMParser().parseFromString(await read(navItem.href),"application/xhtml+xml"); const nb=navItem.href.includes("/")?navItem.href.slice(0,navItem.href.lastIndexOf("/")+1):"";
+    const navs=[...nd.getElementsByTagName("nav")]; const nav=navs.find(n=>(n.getAttribute("epub:type")||n.getAttributeNS("http://www.idpf.org/2007/ops","type")||"").includes("toc"))||navs[0];
+    const walk=ol=>[...(ol?ol.children:[])].filter(li=>li.localName==="li").map(li=>{ const a=li.querySelector("a,span"); const href=a&&a.getAttribute("href"); return {title:(a?a.textContent:"").replace(/\s+/g," ").trim(),href:href?libPath(nb,href.split("#")[0]):"",children:walk([...li.children].find(c=>c.localName==="ol"))}; });
+    if(nav) toc=walk([...nav.children].find(c=>c.localName==="ol")||nav.querySelector("ol")); }
+  if(!toc.length){ const id=spineEl&&spineEl.getAttribute("toc"); const ncx=(id&&man[id])||Object.values(man).find(m=>m.type.includes("dtbncx"));
+    if(ncx){ const nd=libXml(await read(ncx.href)); const nb=ncx.href.includes("/")?ncx.href.slice(0,ncx.href.lastIndexOf("/")+1):"";
+      const walk=el=>[...el.children].filter(c=>c.localName==="navPoint").map(np=>{ const lab=[...np.children].find(c=>c.localName==="navLabel"), con=[...np.children].find(c=>c.localName==="content"); return {title:(lab?lab.textContent:"").replace(/\s+/g," ").trim(),href:con?libPath(nb,(con.getAttribute("src")||"").split("#")[0]):"",children:walk(np)}; });
+      const map=nd.getElementsByTagNameNS("*","navMap")[0]; if(map) toc=walk(map); } }
+  const cache={}; const textOf=async h=>(h in cache)?cache[h]:(cache[h]=libHtmlText(await read(h)));
+  let entries=libFlat(toc).map(e=>({title:e.title,idx:spine.indexOf(e.href)})).filter(e=>e.idx>=0).sort((a,b)=>a.idx-b.idx).filter((e,i,a)=>i===0||e.idx!==a[i-1].idx);
+  if(!entries.length) entries=spine.map((s,i)=>({title:"",idx:i}));
+  const chapters=[]; for(let k=0;k<entries.length;k++){ const e=entries[k], end=k+1<entries.length?entries[k+1].idx:spine.length; if(LIB_SKIP.test(e.title)) continue; progress(`Reading ${e.title||"section "+(k+1)}…`);
+    let t=""; for(let i=e.idx;i<end;i++) t+=(t?"\n\n":"")+await textOf(spine[i]); if(t.split(/\s+/).length<250) continue;
+    let title=e.title; if(!title){ const m=t.match(/^## (.+)$/m); title=m?m[1].slice(0,80):"Section "+(chapters.length+1); } chapters.push({title,text:t}); }
+  return {title:meta("title")||file.name.replace(/\.[^.]+$/,""),author:libAuthor(meta("creator")),chapters}; }
+function libAuthor(s){ s=String(s||"").replace(/[;\s]+$/,"").trim(); const m=/^([^,]+),\s*([^,]+)$/.exec(s); return m?m[2].trim()+" "+m[1].trim():s; }
+async function libParsePdf(file,progress){ const B="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/"; await libScript(B+"pdf.worker.min.js"); await libScript(B+"pdf.min.js"); const lib=window.pdfjsLib; lib.GlobalWorkerOptions.workerSrc=B+"pdf.worker.min.js"; progress("Opening the PDF…");
+  const pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise; const n=pdf.numPages; let info={}; try{ info=(await pdf.getMetadata()).info||{}; }catch(e){}
+  let marks=[]; try{ const ol=await pdf.getOutline(); for(const it of libFlat((ol||[]).map(o=>({title:o.title,dest:o.dest,children:(o.items||[]).map(c=>({title:c.title,dest:c.dest}))})))){ try{ let d=it.dest; if(typeof d==="string") d=await pdf.getDestination(d); if(d&&d[0]) marks.push({title:String(it.title).replace(/\s+/g," ").trim(),page:await pdf.getPageIndex(d[0])}); }catch(e){} } }catch(e){}
+  marks=marks.sort((a,b)=>a.page-b.page).filter((m,i,a)=>i===0||m.page!==a[i-1].page); if(!marks.length) for(let p=0;p<n;p+=12) marks.push({title:`Pages ${p+1}–${Math.min(n,p+12)}`,page:p});
+  const pageText=async p=>{ const tc=await (await pdf.getPage(p+1)).getTextContent(); let s=""; for(const it of tc.items){ s+=it.str; s+=it.hasEOL?"\n":" "; } return s.split(/\n\s*\n/).map(x=>x.replace(/\s+/g," ").trim()).filter(Boolean).join("\n\n"); };
+  const chapters=[]; for(let k=0;k<marks.length;k++){ const m=marks[k], end=k+1<marks.length?marks[k+1].page:n; if(LIB_SKIP.test(m.title)) continue; progress(`Reading ${m.title}…`);
+    let t=""; for(let p=m.page;p<end;p++) t+=(t?"\n\n":"")+await pageText(p); if(t.split(/\s+/).length<250) continue; chapters.push({title:m.title,text:t}); }
+  return {title:String(info.Title||"").trim()||file.name.replace(/\.[^.]+$/,""),author:String(info.Author||"").trim(),chapters}; }
+async function libUpload(file){ let id=null; const ext=(file.name.split(".").pop()||"").toLowerCase(); if(!["epub","pdf"].includes(ext)) return toast("Please choose an EPUB or PDF file.");
+  if(file.size>150*1024*1024) return toast("That file is over 150 MB. Try a smaller copy.");
+  LIB.upload={name:file.name,msg:"Starting…"}; libBooks(); const progress=m=>{ LIB.upload.msg=m; const el=app.querySelector(".lwait .small"); if(el) el.textContent=m; };
+  try{ const bk=ext==="pdf"?await libParsePdf(file,progress):await libParseEpub(file,progress);
+    if(!bk.chapters.length) throw new Error("No readable chapters found. A scanned PDF has no text to read.");
+    id="b"+Date.now().toString(36); const used=LIB.books.map(b=>b.color); const color=LIB_COLORS.find(c=>!used.includes(c))||LIB_COLORS[LIB.books.length%LIB_COLORS.length];
+    let r=await sb.from("library_books").insert({id,owner_id:USER.id,title:bk.title.slice(0,200),author:bk.author.slice(0,120),color,file_type:ext,status:"uploading"}); if(r.error) throw r.error;
+    for(let i=0;i<bk.chapters.length;i++){ const c=bk.chapters[i]; progress(`Saving chapter ${i+1} of ${bk.chapters.length}…`);
+      r=await sb.from("library_chapters").insert({book_id:id,ch:i,owner_id:USER.id,title:c.title.slice(0,160),words:c.text.split(/\s+/).length,body:c.text}); if(r.error) throw r.error; }
+    r=await sb.from("library_books").update({status:"pending"}).eq("id",id); if(r.error) throw r.error;
+    LIB.upload=null; await libLoad(); toast(`${bk.title}: ${bk.chapters.length} chapters saved. Claude will write the cards.`); LIB.sub={type:"book",b:id}; libBookView(id);
+  }catch(e){ console.error(e); if(id) sb.from("library_books").delete().eq("id",id).then(()=>{}); LIB.upload=null; libBooks(); toast(e.message||"Couldn't read that file."); } }
 
 /* ===================== ADMIN PAGE ===================== */
 let IS_ADMIN=false;
